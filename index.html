@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Зоопарк</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="top">
+    <h1>Зоопарк</h1>
+    <dl class="summary">
+        <div><dt>Мест занято</dt><dd id="sumTotal">0/0</dd></div>
+        <div><dt>Голодных</dt><dd id="sumHungry">0</dd></div>
+        <div><dt>Болеют</dt><dd id="sumSick">0</dd></div>
+    </dl>
+</header>
+
+<main class="wrap">
+    <section>
+        <div class="section-head">
+            <h2>Вольер</h2>
+            <div class="row">
+                <button id="feedAllBtn">🍖 Покормить всех</button>
+                <button id="soundAllBtn" class="ghost">🔊 Подать голос</button>
+                <button id="statsBtn" class="ghost">📊 Статистика</button>
+            </div>
+        </div>
+        <div id="enclosure" class="grid"></div>
+    </section>
+
+    <aside>
+        <div class="panel">
+            <h2>Новое животное</h2>
+            <div class="form">
+                <label class="wide">Вид
+                    <select id="type">
+                        <option value="lion">🦁 Лев</option>
+                        <option value="elephant">🐘 Слон</option>
+                        <option value="eagle">🦅 Орёл</option>
+                        <option value="penguin">🐧 Пингвин</option>
+                        <option value="crocodile">🐊 Крокодил</option>
+                        <option value="snake">🐍 Змея</option>
+                    </select>
+                </label>
+                <label>Имя
+                    <input id="name" placeholder="Например, Симба">
+                </label>
+                <label>Возраст
+                    <input id="age" type="number" value="3" min="0">
+                </label>
+                <button id="addBtn" class="wide">Добавить в вольер</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Здоровье</h2>
+            <div class="row">
+                <select id="sickId" aria-label="Животное"></select>
+                <button id="toggleSickBtn" class="ghost">Заболел / выздоровел</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="section-head">
+                <h2>Журнал</h2>
+                <button id="clearLogBtn" class="link">Очистить</button>
+            </div>
+            <div id="log" class="log" aria-live="polite"></div>
+        </div>
+    </aside>
+</main>
+
+<script src="./main.js"></script>
+</body>
+</html>
